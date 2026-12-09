@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Грани — дашборд групповых программ</title>
+<meta name="description" content="Публичный статический скелет дашборда групповых программ Грани.">
+<style>
+:root{
+  --bg:#f4f6f5;--paper:#fff;--ink:#202525;--muted:#6c7a75;--line:#e1e7e4;
+  --nav:#1c2221;--nav2:#27322f;--green:#117b67;--mint:#e1f2ea;--lime:#d7ec9a;
+  --amber:#9b6a1d;--amberbg:#fff5df;--red:#b55447;--redbg:#fff0ed;--blue:#587d95;
+  --r:16px;--shadow:0 8px 30px rgba(31,45,40,.06)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:var(--nav);color:white;padding:24px 16px;display:flex;flex-direction:column;z-index:20}
+.brand{padding:6px 10px 22px;border-bottom:1px solid #ffffff18;margin-bottom:14px}
+.brand strong{display:block;font-size:24px;letter-spacing:2px}
+.brand small{color:#a7bbb3;letter-spacing:2.8px;font-size:9px}
+.nav{display:grid;gap:5px;overflow:auto;padding-right:3px}
+.nav button{border:0;background:transparent;color:#c3d1cc;text-align:left;padding:10px 11px;border-radius:9px;cursor:pointer;font-size:12px}
+.nav button:hover{background:#2a3834}
+.nav button.active{background:var(--lime);color:#17382c;font-weight:700}
+.side-note{margin-top:auto;padding:16px 10px 4px;color:#a8bbb4;font-size:11px;border-top:1px solid #ffffff18}
+.side-note b{display:block;color:#edf4f0;margin-bottom:4px}
+.main{grid-column:2;padding:28px 34px 44px;max-width:1680px;width:100%}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:20px}
+.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{margin:5px 0 5px;font-size:31px;letter-spacing:-.7px}
+.subtitle{margin:0;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #cedbd5;border-radius:999px;background:#fff;font-size:11px;color:#546861}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#7fa36f}
+.filters{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;box-shadow:var(--shadow);margin-bottom:18px}
+.filter{display:grid;gap:5px;min-width:150px}
+.filter label{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.filter input,.filter select{border:1px solid #d9e2dd;background:#fafcfb;border-radius:8px;padding:9px 10px;color:var(--ink)}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{border:1px solid #d9e2dd;background:#fff;border-radius:8px;padding:9px 10px;cursor:pointer}
+.presets button.active{background:#20302a;color:white;border-color:#20302a}
+.view{display:none}
+.view.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.kpi span{font-size:11px;color:var(--muted)}
+.kpi strong{display:block;font-size:31px;margin-top:6px;letter-spacing:-1px}
+.kpi small{display:block;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 5px}
+.card p{margin:0 0 13px;color:var(--muted)}
+.event{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:9px;background:#fafcfb}
+.event.warn{background:var(--amberbg);border-color:#f0ddba}
+.event.danger{background:var(--redbg);border-color:#efd0ca}
+.event strong{display:block;margin-bottom:4px}
+.event small{color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:680px;background:white}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:#f8faf9}
+td{font-size:12px}
+.status{display:inline-block;padding:4px 8px;border-radius:999px;background:#edf4ef;color:#496a57;font-size:10px}
+.status.high{background:#e2f3e9;color:#2e7252}.status.mid{background:#fff2d6;color:#8b6118}.status.low{background:#fdebea;color:#a4483d}
+.section-head{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:3px 0 14px}
+.section-head h2{margin:0;font-size:22px}
+.section-head p{margin:4px 0 0;color:var(--muted)}
+.note{padding:12px 14px;border-left:3px solid #95ad9e;background:#f8fbf8;border-radius:8px;color:#566a60;font-size:12px;margin-bottom:14px}
+.placeholder{min-height:220px;border:1px dashed #cad6d0;border-radius:13px;background:linear-gradient(135deg,#fbfcfb,#f4f7f5);display:grid;place-items:center;text-align:center;color:#7a8a83;padding:20px}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.metric{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.metric b{display:block;font-size:21px;margin-top:4px}
+.heat{display:grid;grid-template-columns:110px repeat(7,1fr);gap:4px;font-size:10px}
+.heat div{padding:9px;border-radius:6px;background:#eef3f0;text-align:center}
+.heat .head{background:transparent;color:var(--muted);font-weight:700}
+.heat .v1{background:#e8f0ec}.heat .v2{background:#d7e9df}.heat .v3{background:#bdddcf}.heat .v4{background:#8cc3aa;color:#17382c}
+.footer{color:#87958f;font-size:10px;margin-top:18px}
+@media(max-width:1000px){
+  .app{grid-template-columns:1fr}.sidebar{position:relative;width:100%;height:auto}.main{grid-column:1;padding:20px}
+  .nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-note{display:none}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.metric-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){.top{flex-direction:column}.metric-row{grid-template-columns:1fr}.heat{grid-template-columns:90px repeat(7,72px);overflow:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><strong>ГРАНИ</strong><small>АНАЛИТИКА</small></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-view="overview">Обзор</button>
+      <button data-view="critical">Критические события</button>
+      <button data-view="free">Бесплатные группы</button>
+      <button data-view="journal">Журнал занятий</button>
+      <button data-view="rating">Рейтинг групп</button>
+      <button data-view="trainers">Тренеры</button>
+      <button data-view="commercial">Коммерческие классы</button>
+      <button data-view="changes">Отмены и замены</button>
+      <button data-view="club">Клуб и участие</button>
+      <button data-view="booking">Скорость записи</button>
+      <button data-view="workload">Занятость тренеров</button>
+      <button data-view="sales">Продажи и план</button>
+    </nav>
+    <div class="side-note"><b>Публичный HTML-скелет</b>Без подключения к 1С и без персональных данных.</div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <div class="eyebrow">Аналитика клуба / Групповые программы</div>
+        <h1>Групповые занятия</h1>
+        <p class="subtitle">Расписание, посещаемость и работа тренеров</p>
+      </div>
+      <span class="badge">Статический просмотр</span>
+    </div>
+
+    <section class="filters">
+      <div class="filter"><label>Дата среза</label><input type="date" value="2026-11-24"></div>
+      <div class="presets">
+        <button class="active">День</button><button>7 дней</button><button>30 дней</button><button>Этот месяц</button><button>Прошлый месяц</button>
+      </div>
+      <div class="filter"><label>С</label><input type="date" value="2026-11-24"></div>
+      <div class="filter"><label>По</label><input type="date" value="2026-11-24"></div>
+    </section>
+
+    <section class="view active" data-view-panel="overview">
+      <div class="kpis">
+        <div class="kpi"><span>Занятий всех типов</span><strong>103</strong><small>Срез 1С за 24 ноября 2026</small></div>
+        <div class="kpi"><span>Строк записей</span><strong>823</strong><small>Записи клиентов по занятиям</small></div>
+        <div class="kpi"><span>Строк без ID записи</span><strong>25</strong><small>3,0% от всех строк</small></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>Критические события</h2><p>Сигналы, которые требуют внимания руководителя.</p>
+          <div class="event warn"><strong>Повторная низкая явка</strong><small>Три занятия подряд в одном слоте с низкой посещаемостью.</small></div>
+          <div class="event danger"><strong>Повторный дефицит мест</strong><small>Два занятия подряд заполнились слишком быстро и не покрыли спрос.</small></div>
+          <div class="event"><strong>Непродлённые блоки ПТ</strong><small>Будет доступно после подключения данных по ПТ и правила продления.</small></div>
+        </div>
+        <div class="card">
+          <h2>Качество данных</h2><p>Покрытие строк идентификаторами записи.</p>
+          <div class="metric-row" style="grid-template-columns:1fr 1fr">
+            <div class="metric"><span>С ID записи</span><b>798</b><small>97,0%</small></div>
+            <div class="metric"><span>Без ID</span><b>25</b><small>3,0%</small></div>
+          </div>
+          <div class="note">Этот публичный вариант показывает только структуру интерфейса. Реальные клиентские данные не публикуются.</div>
+        </div>
+      </div>
+      <div class="card"><h2>Структура дашборда</h2><p>Разделы слева соответствуют текущему прототипу групповых программ.</p>
+        <div class="placeholder">Выберите раздел в левом меню, чтобы посмотреть его скелет.</div>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="critical">
+      <div class="section-head"><div><h2>Критические события</h2><p>Повторяющиеся проблемы по расписанию и спросу.</p></div></div>
+      <div class="card">
+        <div class="event warn"><strong>Повторная низкая явка</strong><small>Контроль последовательных занятий одного типа, дня и времени.</small></div>
+        <div class="event danger"><strong>Повторный дефицит мест</strong><small>Контроль слишком быстрого заполнения и неудовлетворённого спроса.</small></div>
+        <div class="event"><strong>Непродлённые блоки ПТ</strong><small>Заглушка до подключения отдельного источника персонального тренинга.</small></div>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="free">
+      <div class="section-head"><div><h2>Бесплатные группы</h2><p>Фактически проведённые бесплатные занятия.</p></div></div>
+      <div class="metric-row">
+        <div class="metric"><span>Всего</span><b>—</b></div><div class="metric"><span>Фитнес</span><b>—</b></div><div class="metric"><span>Бассейн</span><b>—</b></div><div class="metric"><span>Детский фитнес</span><b>—</b></div>
+      </div>
+      <div class="card"><h2>Проведённые занятия</h2><p>Разрез по тренерам, программам, дням недели, залам, детям и взрослым.</p><div class="placeholder">Таблица бесплатных групп будет заполняться данными 1С.</div></div>
+    </section>
+
+    <section class="view" data-view-panel="journal">
+      <div class="section-head"><div><h2>Журнал занятий</h2><p>Каждое отдельное занятие и его фактический статус.</p></div></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Время</th><th>Занятие</th><th>Тренер</th><th>Зал</th><th>Статус</th><th>Посетило</th></tr></thead><tbody>
+      <tr><td>24.11.2026</td><td>18:00</td><td>Пример занятия</td><td>Тренер</td><td>Зал</td><td><span class="status">Проведено</span></td><td>—</td></tr>
+      </tbody></table></div></div>
+    </section>
+
+    <section class="view" data-view-panel="rating">
+      <div class="section-head"><div><h2>Рейтинг групп</h2><p>Посещения относительно ёмкости группы.</p></div></div>
+      <div class="note">Высокий рейтинг — от 70%; средний — от 30% до 69,99%; ниже 30% — низкий.</div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Группа</th><th>Проведено</th><th>Посещения</th><th>Ёмкость</th><th>Наполняемость</th><th>Рейтинг</th></tr></thead><tbody>
+        <tr><td>Пример группы</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="status high">Высокий</span></td></tr>
+        <tr><td>Пример группы</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="status mid">Средний</span></td></tr>
+        <tr><td>Пример группы</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="status low">Низкий</span></td></tr>
+      </tbody></table></div></div>
+    </section>
+
+    <section class="view" data-view-panel="trainers">
+      <div class="section-head"><div><h2>Тренеры</h2><p>Рейтинг команды и показатели для встреч.</p></div></div>
+      <div class="metric-row"><div class="metric"><span>Лидер по группам</span><b>—</b></div><div class="metric"><span>Лидер по продажам</span><b>—</b></div><div class="metric"><span>Лидер по ПТ</span><b>—</b></div><div class="metric"><span>Лидер по наполняемости</span><b>—</b></div></div>
+      <div class="card"><div class="placeholder">Общая таблица всей команды: группы, продажи, ПТ, посещения и % наполняемости.</div></div>
+    </section>
+
+    <section class="view" data-view-panel="commercial">
+      <div class="section-head"><div><h2>Коммерческие классы</h2><p>Рейтинг отдельно от бесплатных групп.</p></div></div>
+      <div class="card"><div class="placeholder">Занятие → тренер → проведения → посещения → ёмкость → % заполнения → общее количество посещений.</div></div>
+    </section>
+
+    <section class="view" data-view-panel="changes">
+      <div class="section-head"><div><h2>Отмены и замены</h2><p>Итоговые изменения по тренерам и занятиям.</p></div></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Занятие</th><th>Исходный тренер</th><th>Итоговый тренер</th><th>Тип события</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="view" data-view-panel="club">
+      <div class="section-head"><div><h2>Клуб и участие</h2><p>Блок сохраняется в текущей логике.</p></div></div>
+      <div class="card"><div class="placeholder">Посетители клуба и участие в групповых — без изменения бизнес-логики.</div></div>
+    </section>
+
+    <section class="view" data-view-panel="booking">
+      <div class="section-head"><div><h2>Скорость записи</h2><p>Время от открытия записи до заполнения группы.</p></div></div>
+      <div class="note">Фиксируется первое достижение 100% и последующие повторные достижения после отмен и новых записей.</div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Занятие</th><th>Дата</th><th>Открытие записи</th><th>Первое 100%</th><th>Минут до 100%</th><th>Повторные заполнения</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="view" data-view-panel="workload">
+      <div class="section-head"><div><h2>Занятость тренеров</h2><p>Рабочие и свободные периоды относительно часов работы клуба.</p></div></div>
+      <div class="note">Будни: 07:00–23:00. Выходные и праздники: 09:00–22:00. Пересекающиеся интервалы считаются один раз.</div>
+      <div class="card"><div class="heat">
+        <div class="head">Тренер / день</div><div class="head">Пн</div><div class="head">Вт</div><div class="head">Ср</div><div class="head">Чт</div><div class="head">Пт</div><div class="head">Сб</div><div class="head">Вс</div>
+        <div class="head">Пример</div><div class="v2">—</div><div class="v3">—</div><div class="v1">—</div><div class="v4">—</div><div class="v3">—</div><div class="v2">—</div><div class="v1">—</div>
+      </div></div>
+    </section>
+
+    <section class="view" data-view-panel="sales">
+      <div class="section-head"><div><h2>Продажи и план</h2><p>Продажи ПТ и коммерческих классов по тренерам.</p></div></div>
+      <div class="card"><div class="placeholder">Показатели появятся после подключения источника продаж: общий результат, ПТ, коммерческие классы, количество и сумма.</div></div>
+    </section>
+
+    <div class="footer">Публичный демонстрационный скелет. Без подключения к 1С, без персональных данных клиентов и без закрытых финансовых данных.</div>
+  </main>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('#nav button')];
+const views=[...document.querySelectorAll('[data-view-panel]')];
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.toggle('active',b===btn));
+  views.forEach(v=>v.classList.toggle('active',v.dataset.viewPanel===btn.dataset.view));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('active',x===b));
+}));
+</script>
+</body>
+</html>
